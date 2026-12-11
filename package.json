@@ -1,0 +1,27 @@
+{
+  "name": "boox2pdf",
+  "version": "0.1.0",
+  "description": "Render BOOX notebooks from a copied .ksync folder to vector PDFs",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/boox2pdf.mjs",
+    "check": "tsc -p .",
+    "test": "python3 test/make_fixture.py test/fixture && node dist/boox2pdf.mjs test/fixture/.ksync test/out --pdf-dir test/fixture/pdfs --verbose"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "bin": {
+    "boox2pdf": "dist/boox2pdf.mjs"
+  }
+}
