@@ -38,9 +38,13 @@ I have not done a full code-review of the codebase.
 The quick way, copying and converting in one step:
 
 ```sh
+# clone this repo and `cd` into the cloned folder
 ./sync.sh               # writes to ~/Documents/Boox PDFs
 ./sync.sh ~/Notes/Boox  # or any folder
 ```
+
+The tool will create a hidden folder `~/.boox2pdf` where it stores your
+`ksync` notes database.
 
 Options:
 
